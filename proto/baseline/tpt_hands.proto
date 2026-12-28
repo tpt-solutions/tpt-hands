@@ -114,6 +114,20 @@ message PrepareReinforcementIntent {
   float target_force_n = 1;
 }
 
+// A signed firmware image for one device. The device accepts it only if every
+// check in docs/FIRMWARE_UPDATE.md passes. Sizes: digest 32 bytes (SHA-256),
+// signature 64 bytes (Ed25519). The signature covers the domain
+// "tpt-tabba/firmware/v1" followed by the digest, not the body itself.
+message FirmwareImage {
+  string firmware_id = 1;       // e.g. "hands-firmware/<generation>/<digest>"
+  string target_device = 2;     // the device this image is built for
+  uint64 version = 3;           // monotonic; the device refuses a lower version
+  bytes sha256_digest = 4;      // SHA-256 of body
+  bytes ed25519_signature = 5;  // over domain || sha256_digest
+  bytes body = 6;               // the image
+  bytes capability_token = 7;   // authorises action "firmware:<digest>"
+}
+
 message ToolCommand {
   string tool_id = 1;
   // GAP: not in DESIGN.md. Added so a command can be acknowledged, the same
@@ -123,6 +137,8 @@ message ToolCommand {
     GraspIntent grasp = 10;
     ReleaseIntent release = 11;
     PrepareReinforcementIntent prepare_reinforcement = 12;
+    // Flash a firmware image. The CommandAck reports accepted or refused.
+    FirmwareImage firmware = 13;
   }
 }
 

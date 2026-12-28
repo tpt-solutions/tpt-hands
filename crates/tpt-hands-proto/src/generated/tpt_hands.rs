@@ -2535,6 +2535,489 @@ pub mod tpt_ {
                     size
                 }
             }
+            /// A signed firmware image for one device. The device accepts it only if every
+            /// check in docs/FIRMWARE_UPDATE.md passes. Sizes: digest 32 bytes (SHA-256),
+            /// signature 64 bytes (Ed25519). The signature covers the domain
+            /// "tpt-tabba/firmware/v1" followed by the digest, not the body itself.
+            #[derive(Debug, Default, PartialEq, Clone)]
+            pub struct FirmwareImage {
+                /// e.g. "hands-firmware/<generation>/<digest>"
+                pub r#firmware_id: ::alloc::string::String,
+                /// the device this image is built for
+                pub r#target_device: ::alloc::string::String,
+                /// monotonic; the device refuses a lower version
+                pub r#version: u64,
+                /// SHA-256 of body
+                pub r#sha256_digest: ::alloc::vec::Vec<u8>,
+                /// over domain || sha256_digest
+                pub r#ed25519_signature: ::alloc::vec::Vec<u8>,
+                /// the image
+                pub r#body: ::alloc::vec::Vec<u8>,
+                /// authorises action "firmware:<digest>"
+                pub r#capability_token: ::alloc::vec::Vec<u8>,
+            }
+            impl FirmwareImage {
+                /// Return a reference to `firmware_id`
+                #[inline]
+                pub fn r#firmware_id(&self) -> &::alloc::string::String {
+                    &self.r#firmware_id
+                }
+                /// Return a mutable reference to `firmware_id`
+                #[inline]
+                pub fn mut_firmware_id(&mut self) -> &mut ::alloc::string::String {
+                    &mut self.r#firmware_id
+                }
+                /// Set the value of `firmware_id`
+                #[inline]
+                pub fn set_firmware_id(
+                    &mut self,
+                    value: ::alloc::string::String,
+                ) -> &mut Self {
+                    self.r#firmware_id = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `firmware_id`. Useful for initializing the message.
+                #[inline]
+                pub fn init_firmware_id(
+                    mut self,
+                    value: ::alloc::string::String,
+                ) -> Self {
+                    self.r#firmware_id = value.into();
+                    self
+                }
+                /// Return a reference to `target_device`
+                #[inline]
+                pub fn r#target_device(&self) -> &::alloc::string::String {
+                    &self.r#target_device
+                }
+                /// Return a mutable reference to `target_device`
+                #[inline]
+                pub fn mut_target_device(&mut self) -> &mut ::alloc::string::String {
+                    &mut self.r#target_device
+                }
+                /// Set the value of `target_device`
+                #[inline]
+                pub fn set_target_device(
+                    &mut self,
+                    value: ::alloc::string::String,
+                ) -> &mut Self {
+                    self.r#target_device = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `target_device`. Useful for initializing the message.
+                #[inline]
+                pub fn init_target_device(
+                    mut self,
+                    value: ::alloc::string::String,
+                ) -> Self {
+                    self.r#target_device = value.into();
+                    self
+                }
+                /// Return a reference to `version`
+                #[inline]
+                pub fn r#version(&self) -> &u64 {
+                    &self.r#version
+                }
+                /// Return a mutable reference to `version`
+                #[inline]
+                pub fn mut_version(&mut self) -> &mut u64 {
+                    &mut self.r#version
+                }
+                /// Set the value of `version`
+                #[inline]
+                pub fn set_version(&mut self, value: u64) -> &mut Self {
+                    self.r#version = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `version`. Useful for initializing the message.
+                #[inline]
+                pub fn init_version(mut self, value: u64) -> Self {
+                    self.r#version = value.into();
+                    self
+                }
+                /// Return a reference to `sha256_digest`
+                #[inline]
+                pub fn r#sha256_digest(&self) -> &::alloc::vec::Vec<u8> {
+                    &self.r#sha256_digest
+                }
+                /// Return a mutable reference to `sha256_digest`
+                #[inline]
+                pub fn mut_sha256_digest(&mut self) -> &mut ::alloc::vec::Vec<u8> {
+                    &mut self.r#sha256_digest
+                }
+                /// Set the value of `sha256_digest`
+                #[inline]
+                pub fn set_sha256_digest(
+                    &mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> &mut Self {
+                    self.r#sha256_digest = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `sha256_digest`. Useful for initializing the message.
+                #[inline]
+                pub fn init_sha256_digest(
+                    mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> Self {
+                    self.r#sha256_digest = value.into();
+                    self
+                }
+                /// Return a reference to `ed25519_signature`
+                #[inline]
+                pub fn r#ed25519_signature(&self) -> &::alloc::vec::Vec<u8> {
+                    &self.r#ed25519_signature
+                }
+                /// Return a mutable reference to `ed25519_signature`
+                #[inline]
+                pub fn mut_ed25519_signature(&mut self) -> &mut ::alloc::vec::Vec<u8> {
+                    &mut self.r#ed25519_signature
+                }
+                /// Set the value of `ed25519_signature`
+                #[inline]
+                pub fn set_ed25519_signature(
+                    &mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> &mut Self {
+                    self.r#ed25519_signature = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `ed25519_signature`. Useful for initializing the message.
+                #[inline]
+                pub fn init_ed25519_signature(
+                    mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> Self {
+                    self.r#ed25519_signature = value.into();
+                    self
+                }
+                /// Return a reference to `body`
+                #[inline]
+                pub fn r#body(&self) -> &::alloc::vec::Vec<u8> {
+                    &self.r#body
+                }
+                /// Return a mutable reference to `body`
+                #[inline]
+                pub fn mut_body(&mut self) -> &mut ::alloc::vec::Vec<u8> {
+                    &mut self.r#body
+                }
+                /// Set the value of `body`
+                #[inline]
+                pub fn set_body(&mut self, value: ::alloc::vec::Vec<u8>) -> &mut Self {
+                    self.r#body = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `body`. Useful for initializing the message.
+                #[inline]
+                pub fn init_body(mut self, value: ::alloc::vec::Vec<u8>) -> Self {
+                    self.r#body = value.into();
+                    self
+                }
+                /// Return a reference to `capability_token`
+                #[inline]
+                pub fn r#capability_token(&self) -> &::alloc::vec::Vec<u8> {
+                    &self.r#capability_token
+                }
+                /// Return a mutable reference to `capability_token`
+                #[inline]
+                pub fn mut_capability_token(&mut self) -> &mut ::alloc::vec::Vec<u8> {
+                    &mut self.r#capability_token
+                }
+                /// Set the value of `capability_token`
+                #[inline]
+                pub fn set_capability_token(
+                    &mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> &mut Self {
+                    self.r#capability_token = value.into();
+                    self
+                }
+                /// Builder method that sets the value of `capability_token`. Useful for initializing the message.
+                #[inline]
+                pub fn init_capability_token(
+                    mut self,
+                    value: ::alloc::vec::Vec<u8>,
+                ) -> Self {
+                    self.r#capability_token = value.into();
+                    self
+                }
+            }
+            impl ::micropb::MessageDecode for FirmwareImage {
+                fn decode<IMPL_MICROPB_READ: ::micropb::PbRead>(
+                    &mut self,
+                    decoder: &mut ::micropb::PbDecoder<IMPL_MICROPB_READ>,
+                    len: usize,
+                ) -> Result<(), ::micropb::DecodeError<IMPL_MICROPB_READ::Error>> {
+                    use ::micropb::{PbBytes, PbString, PbVec, PbMap, FieldDecode};
+                    let before = decoder.bytes_read();
+                    while decoder.bytes_read() - before < len {
+                        let tag = decoder.decode_tag()?;
+                        match tag.field_num() {
+                            0 => return Err(::micropb::DecodeError::ZeroField),
+                            1u32 => {
+                                let mut_ref = &mut self.r#firmware_id;
+                                {
+                                    decoder
+                                        .decode_string(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            2u32 => {
+                                let mut_ref = &mut self.r#target_device;
+                                {
+                                    decoder
+                                        .decode_string(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            3u32 => {
+                                let mut_ref = &mut self.r#version;
+                                {
+                                    let val = decoder.decode_varint64()?;
+                                    let val_ref = &val;
+                                    if *val_ref != 0 {
+                                        *mut_ref = val as _;
+                                    }
+                                };
+                            }
+                            4u32 => {
+                                let mut_ref = &mut self.r#sha256_digest;
+                                {
+                                    decoder
+                                        .decode_bytes(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            5u32 => {
+                                let mut_ref = &mut self.r#ed25519_signature;
+                                {
+                                    decoder
+                                        .decode_bytes(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            6u32 => {
+                                let mut_ref = &mut self.r#body;
+                                {
+                                    decoder
+                                        .decode_bytes(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            7u32 => {
+                                let mut_ref = &mut self.r#capability_token;
+                                {
+                                    decoder
+                                        .decode_bytes(mut_ref, ::micropb::Presence::Implicit)?;
+                                };
+                            }
+                            _ => {
+                                decoder.skip_wire_value(tag.wire_type())?;
+                            }
+                        }
+                    }
+                    Ok(())
+                }
+            }
+            impl ::micropb::MessageEncode for FirmwareImage {
+                const MAX_SIZE: ::core::result::Result<usize, &'static str> = 'msg: {
+                    let mut max_size = 0;
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.firmware_id) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.target_device) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result::Ok(10usize), | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.sha256_digest) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.ed25519_signature) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.body) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    match ::micropb::const_map!(
+                        ::core::result::Result:: < usize, & 'static str >
+                        ::Err("(.tpt.hands.v1.FirmwareImage.capability_token) unbounded string or bytes"),
+                        | size | size + 1usize
+                    ) {
+                        ::core::result::Result::Ok(size) => {
+                            max_size += size;
+                        }
+                        ::core::result::Result::Err(err) => {
+                            break 'msg (::core::result::Result::<usize, _>::Err(err));
+                        }
+                    }
+                    ::core::result::Result::Ok(max_size)
+                };
+                fn encode<IMPL_MICROPB_WRITE: ::micropb::PbWrite>(
+                    &self,
+                    encoder: &mut ::micropb::PbEncoder<IMPL_MICROPB_WRITE>,
+                ) -> Result<(), IMPL_MICROPB_WRITE::Error> {
+                    use ::micropb::{PbMap, FieldEncode};
+                    {
+                        let val_ref = &self.r#firmware_id;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(10u32)?;
+                            encoder.encode_string(val_ref)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#target_device;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(18u32)?;
+                            encoder.encode_string(val_ref)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#version;
+                        if *val_ref != 0 {
+                            encoder.encode_varint32(24u32)?;
+                            encoder.encode_varint64(*val_ref as _)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#sha256_digest;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(34u32)?;
+                            encoder.encode_bytes(val_ref)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#ed25519_signature;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(42u32)?;
+                            encoder.encode_bytes(val_ref)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#body;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(50u32)?;
+                            encoder.encode_bytes(val_ref)?;
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#capability_token;
+                        if !val_ref.is_empty() {
+                            encoder.encode_varint32(58u32)?;
+                            encoder.encode_bytes(val_ref)?;
+                        }
+                    }
+                    Ok(())
+                }
+                fn compute_size(&self) -> usize {
+                    use ::micropb::{PbMap, FieldEncode};
+                    let mut size = 0;
+                    {
+                        let val_ref = &self.r#firmware_id;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#target_device;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#version;
+                        if *val_ref != 0 {
+                            size
+                                += 1usize + ::micropb::size::sizeof_varint64(*val_ref as _);
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#sha256_digest;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#ed25519_signature;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#body;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    {
+                        let val_ref = &self.r#capability_token;
+                        if !val_ref.is_empty() {
+                            size
+                                += 1usize
+                                    + ::micropb::size::sizeof_len_record(val_ref.len());
+                        }
+                    }
+                    size
+                }
+            }
             #[derive(Debug, Default, PartialEq, Clone)]
             pub struct ToolCommand {
                 pub r#tool_id: ::alloc::string::String,
@@ -2677,6 +3160,23 @@ pub mod tpt_ {
                                 };
                                 mut_ref.decode_len_delimited(decoder)?;
                             }
+                            13u32 => {
+                                let mut_ref = loop {
+                                    if let ::core::option::Option::Some(variant) = &mut self
+                                        .r#intent
+                                    {
+                                        if let ToolCommand_::Intent::Firmware(variant) = &mut *variant {
+                                            break &mut *variant;
+                                        }
+                                    }
+                                    self.r#intent = ::core::option::Option::Some(
+                                        ToolCommand_::Intent::Firmware(
+                                            ::core::default::Default::default(),
+                                        ),
+                                    );
+                                };
+                                mut_ref.decode_len_delimited(decoder)?;
+                            }
                             _ => {
                                 decoder.skip_wire_value(tag.wire_type())?;
                             }
@@ -2759,6 +3259,21 @@ pub mod tpt_ {
                                 break 'oneof (::core::result::Result::<usize, _>::Err(err));
                             }
                         }
+                        match ::micropb::const_map!(
+                            ::micropb::const_map!(< FirmwareImage as
+                            ::micropb::MessageEncode > ::MAX_SIZE, | size |
+                            ::micropb::size::sizeof_len_record(size)), | size | size +
+                            1usize
+                        ) {
+                            ::core::result::Result::Ok(size) => {
+                                if size > max_size {
+                                    max_size = size;
+                                }
+                            }
+                            ::core::result::Result::Err(err) => {
+                                break 'oneof (::core::result::Result::<usize, _>::Err(err));
+                            }
+                        }
                         ::core::result::Result::Ok(max_size)
                     } {
                         ::core::result::Result::Ok(size) => {
@@ -2804,6 +3319,11 @@ pub mod tpt_ {
                             ToolCommand_::Intent::PrepareReinforcement(val_ref) => {
                                 let val_ref = &*val_ref;
                                 encoder.encode_varint32(98u32)?;
+                                val_ref.encode_len_delimited(encoder)?;
+                            }
+                            ToolCommand_::Intent::Firmware(val_ref) => {
+                                let val_ref = &*val_ref;
+                                encoder.encode_varint32(106u32)?;
                                 val_ref.encode_len_delimited(encoder)?;
                             }
                         }
@@ -2855,6 +3375,14 @@ pub mod tpt_ {
                                             val_ref.compute_size(),
                                         );
                             }
+                            ToolCommand_::Intent::Firmware(val_ref) => {
+                                let val_ref = &*val_ref;
+                                size
+                                    += 1usize
+                                        + ::micropb::size::sizeof_len_record(
+                                            val_ref.compute_size(),
+                                        );
+                            }
                         }
                     }
                     size
@@ -2867,6 +3395,8 @@ pub mod tpt_ {
                     Grasp(super::GraspIntent),
                     Release(super::ReleaseIntent),
                     PrepareReinforcement(super::PrepareReinforcementIntent),
+                    /// Flash a firmware image. The CommandAck reports accepted or refused.
+                    Firmware(super::FirmwareImage),
                 }
             }
             /// Result of a command, returned to tpt-cerebrum.
